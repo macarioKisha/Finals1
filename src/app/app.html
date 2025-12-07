@@ -1,0 +1,145 @@
+<div class="container my-5">
+
+  <!-- Title Card -->
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body text-center">
+      <h1 class="h3 mb-1">{{ title() }}</h1>
+      <p class="text-muted small mb-0"></p>
+    </div>
+  </div>
+
+  <!-- Add Student Form -->
+  <form class="card mb-4 shadow-sm p-3">
+    <div class="row g-3 align-items-center">
+
+      <div class="col-12 col-md-5">
+        <input 
+          class="form-control form-control-lg rounded"
+          type="text"
+          [value]="studentName()"
+          (input)="studentName.set($any($event.target).value)"
+          placeholder="Student name">
+      </div>
+
+      <div class="col-6 col-md-3">
+        <input 
+          class="form-control form-control-lg rounded"
+          type="text"
+          [value]="studentEmail()"
+          (input)="studentEmail.set($any($event.target).value)"
+          placeholder="email">
+      </div>
+
+      <div class="col-6 col-md-3">
+        <input 
+          class="form-control form-control-lg rounded"
+          type="text"
+          [value]="studentCourse()"
+          (input)="studentCourse.set($any($event.target).value)"
+          placeholder="course">
+      </div>
+
+      <div class="col-6 col-md-3">
+        <input 
+          class="form-control form-control-lg rounded"
+          type="text"
+          [value]="studentUsername()"
+          (input)="studentUsername.set($any($event.target).value)"
+          placeholder="username">
+      </div>
+
+      <div class="col-6 col-md-3">
+        <input 
+          class="form-control form-control-lg rounded"
+          type="text"
+          [value]="studentPassword()"
+          (input)="studentPassword.set($any($event.target).value)"
+          placeholder="password">
+      </div>
+
+      <div class="col-12 col-md-1 d-grid">
+        <button type="button" class="btn btn-primary btn-lg" (click)="addStudent()">
+          Add
+        </button>
+      </div>
+
+    </div>
+  </form>
+
+  <!-- Student List -->
+  <section>
+    <div class="row gy-3">
+
+      <div *ngFor="let student of students" class="col-12">
+        <div class="card p-3 shadow-sm border-0">
+          <div class="row g-2 align-items-center">
+
+            <div class="col-sm-4">
+              <input 
+                class="form-control"
+                [value]="student.name"
+                (input)="student.name = $any($event.target).value"
+                placeholder="Name">
+            </div>
+
+            <div class="col-sm-4">
+              <input 
+                class="form-control"
+                [value]="student.email"
+                (input)="student.email = $any($event.target).value"
+                placeholder="email">
+            </div>
+
+            <div class="col-sm-4">
+              <input 
+                class="form-control"
+                [value]="student.course"
+                (input)="student.course = $any($event.target).value"
+                placeholder="Course">
+            </div>
+
+            <div class="col-sm-4">
+              <input 
+                class="form-control"
+                [value]="student.username"
+                (input)="student.username = $any($event.target).value"
+                placeholder="username">
+            </div>
+
+            <div class="col-sm-2">
+              <input 
+                class="form-control"
+                type="text"
+                [value]="student.password"
+                (input)="student.password = $any($event.target).value"
+                placeholder="password">
+            </div>
+
+            <div class="col-sm-2 d-flex gap-2 justify-content-end">
+              <button 
+                class="btn btn-sm btn-outline-primary"
+                (click)="updateStudent(student.id, student.name, student.age, student.course, student.email, student.password)">
+                Update
+              </button>
+
+              <button 
+                class="btn btn-sm btn-outline-danger"
+                (click)="deleteStudent(student.id)">
+                Delete
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="students.length === 0" class="col-12">
+        <div class="card p-3 text-center text-muted border-0">
+          No students yet — add one using the form above.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
